@@ -1,24 +1,31 @@
 # MilestoneEscrow
 
 ## What is this?
-[ So this is a multisig escrow contract, where recipients can raise grants and goes through a clear process of acceptance, denial, duplication, validation ]
+A smart contract escrow system where grants are paid out milestone by milestone.
+A Safe (multisig) controls the grant creation and payments, a Verifier checks
+the recipient's proof of work, and only then does the contract release tokens.
+No milestone can be skipped — they must be completed in order.
 
 ## How to set up
-[ step1: clone github
-step2: install foundry using this WSL command curl -L https://foundry.paradigm.xyz | bash
-step3: forge build ]
+
+1. Install WSL (if on Windows)
+2. Install Foundry inside WSL:
+   curl -L https://foundry.paradigm.xyz | bash
+   foundryup
+3. Clone the repo and go into the folder
+4. Install dependencies:
+   forge install OpenZeppelin/openzeppelin-contracts
+5. Add remapping to foundry.toml:
+   remappings = ["@openzeppelin/=lib/openzeppelin-contracts/"]
+6. Build:
+   forge build
 
 ## How to run tests
 forge test -v
 
-## Design decisions
-[ write why you chose AccessControl over Ownable ]
-[ write why SafeERC20 ]
-[ write why sequential milestones ]
-
-## Assumptions
-[ write what you assumed about the Safe address ]
-[ write anything you skipped or kept simple ]
-
-## What I would add with more time
-[ bonus function, more tests, etc ]# Milestone-Escrow
+## Project structure
+src/
+  MilestoneEscrow.sol   — main escrow contract
+  MockERC20.sol         — fake token used only for testing
+test/
+  MilestoneEscrow.t.sol — all tests
